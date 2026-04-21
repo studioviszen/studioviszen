@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STUDIO VISZEN // ARCHITECT</title>
+    <style>
+        /* CORE AESTHETIC: VAMP / GRIT */
+        :root {
+            --bg: #000000;
+            --white: #ffffff;
+            --grey: #0a0a0a;
+            --border: #1a1a1a;
+            --accent: #fff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* CUSTOM DROP CURSOR */
+        #cursor {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: var(--white);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* HEADER */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 8%;
+        }
+
+        .logo {
+            font-size: clamp(3rem, 15vw, 15rem);
+            font-weight: 900;
+            line-height: 0.8;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+        }
+
+        /* INTERACTIVE UNEVEN GRID */
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+            padding: 20px;
+            max-width: 1600px;
+            margin: 0 auto 150px;
+        }
+
+        .tile {
+            position: relative;
+            background: var(--grey);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 40px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .tile:hover {
+            border-color: var(--white);
+            transform: scale(0.98);
+        }
+
+        /* Grid Spanning */
+        .t-pov   { grid-column: span 8; height: 85vh; }
+        .t-mod   { grid-column: span 4; height: 50vh; margin-top: 15vh; }
+        .t-about { grid-column: span 5; height: 60vh; background: transparent; border: none; cursor: default; }
+        .t-grit  { grid-column: span 7; height: 55vh; margin-top: -5vh; }
+
+        .tile h2 { font-size: 3rem; text-transform: uppercase; font-weight: 900; pointer-events: none; }
+        .tile p { font-size: 0.7rem; color: #444; letter-spacing: 3px; text-transform: uppercase; margin-top: 10px; }
+
+        /* MODAL SYSTEM FOR MULTIPLE VIDEOS */
+        .modal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #000;
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+            padding: 8vw;
+            overflow-y: auto;
+        }
+
+        .modal.active { display: flex; }
+
+        .close-btn {
+            position: fixed;
+            top: 40px; right: 40px;
+            padding: 10px 20px;
+            background: #fff;
+            color: #000;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            z-index: 2001;
+        }
+
+        .gallery-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .gallery-title { font-size: 4rem; margin-bottom: 60px; font-weight: 900; text-transform: uppercase; }
+
+        .video-wrapper {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #111;
+            margin-bottom: 50px;
+            border: 1px solid #222;
+        }
+
+        /* ABOUT ZEN STYLING */
+        .about-content h3 { font-size: 3rem; text-transform: uppercase; margin-bottom: 20px; }
+        .about-content p { font-size: 1.1rem; color: #888; line-height: 1.6; }
+
+        /* CONTACT DOCK */
+        .dock {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 18px 45px;
+            border-radius: 100px;
+            border: 1px solid #222;
+            display: flex;
+            gap: 40px;
+            z-index: 1000;
+        }
+
+        .dock a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.65rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.5;
+            transition: 0.3s;
+        }
+
+        .dock a:hover { opacity: 1; transform: translateY(-2px); }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .t-pov, .t-mod, .t-about, .t-grit { grid-column: span 12; height: auto; min-height: 400px; margin-top: 0; }
+            .logo { font-size: 4.5rem; }
+            .gallery-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+
+    <header>
+        <p style="letter-spacing: 8px; color: #333; margin-bottom: 20px;">STUDIO VISZEN // ARCHIVE 2026</p>
+        <h1 class="logo">VISUAL<br>ARCHITECTURE</h1>
+    </header>
+
+    <main class="main-grid">
+        <div class="tile t-pov" onclick="openModal('pov-modal')">
+            <h2>POV_MOTION</h2>
+            <p>CLICK TO VIEW PROJECTS</p>
+        </div>
+
+        <div class="tile t-mod" onclick="openModal('mod-modal')">
+            <h2>TECH_MODS</h2>
+            <p>CLICK TO VIEW PROJECTS</p>
+        </div>
+
+        <div class="tile t-about">
+            <div class="about-content">
+                <p style="color: #333; margin-bottom: 10px; letter-spacing: 3px;">01 // THE ARCHITECT</p>
+                <h3>ZEN</h3>
+                <p>Mechanical Engineer by trade. Visual Storyteller by choice. I specialize in cinematic motion and high-end technical customization. Studio Viszen is where precision meets grit.</p>
+            </div>
+        </div>
+
+        <div class="tile t-grit" onclick="openModal('grit-modal')">
+            <h2>POST_GRIT</h2>
+            <p>CLICK TO VIEW PROJECTS</p>
+        </div>
+    </main>
+
+    <div id="pov-modal" class="modal">
+        <div class="close-btn" onclick="closeModal()">CLOSE</div>
+        <div class="gallery-container">
+            <h2 class="gallery-title">POV_ARCHIVE</h2>
+            <div class="video-wrapper">
+                <video width="100%" height="100%" controls><source src="pov1.mp4" type="video/mp4"></video>
+            </div>
+            <div class="video-wrapper">
+                <video width="100%" height="100%" controls><source src="pov2.mp4" type="video/mp4"></video>
+            </div>
+        </div>
+    </div>
+
+    <div id="mod-modal" class="modal">
+        <div class="close-btn" onclick="closeModal()">CLOSE</div>
+        <div class="gallery-container">
+            <h2 class="gallery-title">HARDWARE_CUSTOMS</h2>
+            <div class="video-wrapper">
+                <video width="100%" height="100%" controls><source src="mod1.mp4" type="video/mp4"></video>
+            </div>
+        </div>
+    </div>
+
+    <div id="grit-modal" class="modal">
+        <div class="close-btn" onclick="closeModal()">CLOSE</div>
+        <div class="gallery-container">
+            <h2 class="gallery-title">GRADING_EDITS</h2>
+            <div class="video-wrapper">
+                <video width="100%" height="100%" controls><source src="edit1.mp4" type="video/mp4"></video>
+            </div>
+        </div>
+    </div>
+
+    <div class="dock">
+        <a href="https://wa.me/911234567890" target="_blank">WhatsApp</a>
+        
+        <a href="https://instagram.com/studioviszen" target="_blank">Instagram</a>
+        
+        <a href="mailto:studioviszen@gmail.com" class="email-btn">Email Me</a>
+    </div>
+    <script>
+        // CURSOR LOGIC
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // TILE HOVER CURSOR EFFECT
+        document.querySelectorAll('.tile, a, .close-btn').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(5)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+            });
+        });
+
+        // MODAL LOGIC
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+
+</body>
+</html>
